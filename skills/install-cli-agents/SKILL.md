@@ -1,8 +1,8 @@
 ---
 name: install-cli-agents
 description: |
-  安装终端 coding agent CLI：opencode、codebuddy、trae。当用户说"安装 opencode /
-  codebuddy / trae"、"把这些 CLI 装上"、"升级 agent CLI"时使用。
+  安装终端 coding agent CLI：opencode、codebuddy。当用户说"安装 opencode /
+  codebuddy"、"把这些 CLI 装上"、"升级 agent CLI"时使用。
 ---
 
 # Install CLI Agents
@@ -17,7 +17,6 @@ description: |
    | --- | --- |
    | opencode | `npm install -g @opencode/cli` |
    | codebuddy | `npm install -g @tencent-ai/codebuddy-code` |
-   | trae | `irm https://trae.cn/trae-cli/install.ps1 | iex` |
 
 2. 以命令退出码判断成败。不跑 `--version`、不查 PATH、不做其他校验。
 3. 汇报每个 agent 的安装结果。
@@ -31,12 +30,8 @@ description: |
 
 - 单个失败继续装其余的，最后统一汇报，不中途整体放弃。
 - 失败后不自动重试、不自动修复（不改 npm config、不动执行策略、不提权）。
-- npm 报 EACCES/EPERM → 提示用管理员终端重跑；`irm | iex` 被执行策略拦截 → 报告并请用户
-  确认是否放宽；网络失败 → 报告并建议重试。
-- "脚本跑完但命令找不到"通常是新开的终端没继承 PATH，重开终端即可。
+- npm 报 EACCES/EPERM → 提示用管理员终端重跑；网络失败 → 报告并建议重试。
 
 ## Windows (win32) platform notes
 
-- `irm ... | iex` 是 PowerShell 专有写法；两个 `npm install -g` 跨平台通用。
-- macOS/Linux 上 trae 的安装方式未核实，先查官方文档，不要把 `.ps1` 的 URL 直接换成
-  `curl ... | bash`。
+- 两条 `npm install -g` 跨平台通用。
